@@ -96,72 +96,47 @@ class CounterAnimator {
 // Initialize the counter system
 const counterAnimator = new CounterAnimator();
 
+// Load and render projects for the new layout
 const projects = await fetchJSON('./lib/projects.json');
-const latestProjects = projects.slice(0, 3);
+const featuredProjects = projects.slice(0, 6); // Show more projects in the new grid
 
-const projectsContainer = document.querySelector('.projects');
-renderProjects(latestProjects, projectsContainer, 'h2');
-
-// Add loading state
-const profileStats = document.querySelector('#profile-stats');
-if (profileStats) {
-    profileStats.innerHTML = `
-        <div class="loading-state">
-            <div class="loading-spinner"></div>
-            <p>Loading GitHub statistics...</p>
-        </div>
-    `;
+const projectsContainer = document.querySelector('.projects-grid');
+if (projectsContainer) {
+  renderProjectsNewLayout(featuredProjects, projectsContainer);
 }
 
-try {
-    const githubData = await fetchGitHubData();
+// New project rendering function for the updated design
+function renderProjectsNewLayout(projects, container) {
+  container.innerHTML = '';
+  
+  projects.forEach(project => {
+    const projectCard = document.createElement('article');
+    projectCard.className = 'project-card fade-in';
     
-    if (profileStats && githubData) {
-    // Create enhanced GitHub stats with animations
-    profileStats.innerHTML = `
-      <div class="github-stats-grid">
-        <div class="stat-card">
-          <div class="stat-icon">📚</div>
-          <div class="stat-number" data-target="${githubData.public_repos}">0</div>
-          <div class="stat-label">Public Repositories</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">👥</div>
-          <div class="stat-number" data-target="${githubData.followers}">0</div>
-          <div class="stat-label">Followers</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">⭐</div>
-          <div class="stat-number" data-target="15">0</div>
-          <div class="stat-label">Total Stars</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">🔥</div>
-          <div class="stat-number" data-target="180">0</div>
-          <div class="stat-label">Commit Streak</div>
-        </div>
-      </div>
-      <div class="github-activity">
-        <h3>GitHub Activity</h3>
-        <img src="https://github-readme-stats.vercel.app/api?username=Igosain08&show_icons=true&theme=transparent&hide_border=true&title_color=4A90E2&icon_color=4A90E2&text_color=333" alt="GitHub Stats" class="github-chart">
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Igosain08&layout=compact&theme=transparent&hide_border=true&title_color=4A90E2&text_color=333" alt="Top Languages" class="github-chart">
+    const hasLink = project.link && project.link !== '#';
+    
+    projectCard.innerHTML = `
+      <img src="${project.image}" alt="${project.title}" class="project-image">
+      <div class="project-content">
+        <h3 class="project-title">${project.title}</h3>
+        <p class="project-description">${project.description}</p>
+        ${hasLink ? `
+          <div class="project-links">
+            <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project-link">
+              <span>View Project</span>
+              <span>↗</span>
+            </a>
+          </div>
+        ` : ''}
       </div>
     `;
     
-    // Counter animation is now handled by CounterAnimator class
-    }
-} catch (error) {
-    console.error('Error loading GitHub data:', error);
-    if (profileStats) {
-        profileStats.innerHTML = `
-            <div class="error-state">
-                <div class="error-icon">⚠️</div>
-                <p>Unable to load GitHub statistics</p>
-                <button onclick="location.reload()" class="retry-btn">Retry</button>
-            </div>
-        `;
-    }
+    container.appendChild(projectCard);
+  });
 }
+
+// GitHub stats are now integrated into the hero section, so we can remove this section
+// The new design focuses on the main content without a separate GitHub stats section
 
 // Animate skill bars
 function animateSkillBars() {
@@ -180,7 +155,97 @@ function animateSkillBars() {
   skillBars.forEach(bar => observer.observe(bar));
 }
 
-// Initialize all animations when DOM is loaded
+// Modern scroll-based animations for the new layout
+class ModernScrollAnimator {
+  constructor() {
+    this.observer = new IntersectionObserver(this.handleIntersect.bind(this), {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    });
+    
+    this.initializeAnimations();
+  }
+
+  initializeAnimations() {
+    // Add fade-in animation to all major elements
+    const animatedElements = document.querySelectorAll(`
+      .hero-content,
+      .about-content,
+      .experience-card,
+      .project-card,
+      .contact-content,
+      .section-title
+    `);
+
+    animatedElements.forEach((el, index) => {
+      el.classList.add('fade-in');
+      // Add staggered delay for cards
+      if (el.classList.contains('experience-card') || el.classList.contains('project-card')) {
+        el.style.transitionDelay = `${index * 0.1}s`;
+      }
+      this.observer.observe(el);
+    });
+  }
+
+  handleIntersect(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }
+}
+
+// Initialize all animations and interactions when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-  animateSkillBars();
+  // Initialize modern scroll animations
+  new ModernScrollAnimator();
+  
+  // Add smooth scrolling to navigation links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Add navbar background on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('.main-nav');
+    if (window.scrollY > 100) {
+      nav.style.background = 'rgba(255, 255, 255, 0.98)';
+      nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+    } else {
+      nav.style.background = 'rgba(255, 255, 255, 0.95)';
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Add active nav link highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (window.scrollY >= sectionTop - 200) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
 });

@@ -135,14 +135,14 @@ export function renderProjects(projects, containerElement, headingLevel = 'h2') 
       `;
     } else {
       // For projects without links, use standard layout
-      article.innerHTML = `
-        <${headingLevel}>${project.title}</${headingLevel}>
-        <img src="${project.image}" alt="${project.title}">
-        <div>
-          <p>${project.description}</p>
-          <p class="year">c. ${project.year}</p>
-        </div>
-      `;
+    article.innerHTML = `
+    <${headingLevel}>${project.title}</${headingLevel}>
+    <img src="${project.image}" alt="${project.title}">
+    <div>
+      <p>${project.description}</p>
+      <p class="year">c. ${project.year}</p>
+    </div>
+`;
     }
 
     containerElement.appendChild(article);
