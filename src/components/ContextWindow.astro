@@ -1,0 +1,49 @@
+---
+// Tool sizes, as a share of the context window. Illustrative: these are not measured values.
+const limit = 74;
+const raw = [9, 4, 7, 3, 8, 5, 6, 3, 9, 4, 5, 7, 3, 6, 4, 8, 5, 3, 6, 4, 7, 5];
+const trimmed = [3, 1.4, 4, 1.2];
+let used = 0;
+const tools = raw.map((size, i) => ({
+  size,
+  trimmed: trimmed[i % trimmed.length],
+  over: (used += size) > limit,
+}));
+---
+
+<div class="ctx" data-raw="false">
+  <div class="fh">
+    <h4>Fitting the tools into the model</h4>
+    <button class="btn" id="trim">
+      Use raw output
+    </button>
+  </div>
+  <div class="win" aria-hidden="true">
+    <div class="segs">
+      {tools.map((t) => (
+        <i class:list={{ x: t.over }} style={`--r:${t.size};--n:${t.trimmed}`} />
+      ))}
+    </div>
+    <span class="lim" style={`left:${limit}%`}></span>
+  </div>
+  <p class="sm" id="context-status" aria-live="polite">
+    Only the fields that matter. The tools stop short of the white line, which leaves room to write the
+    report.
+  </p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.ctx')!;
+  const button = document.querySelector('#trim')!;
+  const status = document.querySelector('#context-status')!;
+  const trimmedText = status.textContent;
+
+  button.addEventListener('click', () => {
+    const raw = root.dataset.raw !== 'true';
+    root.dataset.raw = String(raw);
+    button.textContent = raw ? 'Trim it down' : 'Use raw output';
+    status.textContent = raw
+      ? 'Error: model_context_window_exceeded. The tools fill the window before the report can start.'
+      : trimmedText;
+  });
+</script>

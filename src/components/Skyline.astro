@@ -1,0 +1,127 @@
+---
+import { buildings, firstFailure, type Building } from '../data/skyline';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const questions = buildings.reduce((n, b) => n + b.floors, 0);
+const failures = buildings.flatMap((b) => b.failures);
+const first = failures.find((f) => f.question === firstFailure)!;
+
+const failedRuns = (b: Building) => b.failures.reduce((n, f) => n + (f.result === 'failed-both' ? 2 : 1), 0);
+
+const drawn = buildings.map((b, i) => ({
+  ...b,
+  roof: i % 5 === 2 ? 'm' : i % 3 === 1 ? 's' : '',
+  tip: `${b.name}: ${b.floors * 2 - failedRuns(b)} of ${b.floors * 2}`,
+  rows: Array.from({ length: b.floors }, (_, floor) => {
+    const failure = b.failures.find((f) => f.floor === floor);
+    return {
+      failure,
+      windows: [
+        { failed: failure && failure.result !== 'failed-second', delay: i * 38 + (b.floors - floor) * 55 },
+        {
+          failed: failure && failure.result !== 'failed-first',
+          delay: i * 38 + (b.floors - floor) * 55 + 90,
+        },
+      ],
+    };
+  }),
+}));
+---
+
+<div class="dusk">
+  <div class="w">
+    <h1>I build LLM agents and measure whether they work.</h1>
+    <div class="say">
+      <p>
+        I study data science at UC San Diego (3.96 GPA) and graduate in March 2027. In summer 2026 I shipped a
+        report-writing agent to production at Censys. Now I’m looking for an AI or ML engineering role.
+      </p>
+      <div class="acts">
+        <a class="btn p" href="#contact">
+          Get in touch
+        </a>
+        <a class="btn" href={url(site.resume)}>
+          Resume
+        </a>
+        <a class="btn" href={site.github}>
+          GitHub
+        </a>
+        <a class="btn" href={site.linkedin}>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="city">
+    <svg class="far" viewBox="0 0 240 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60V38h9V26h8v14h7V20h10v16h6V30h9V12h7v22h8V24h11v14h6V16h9v18h8V8h7v24h9V22h8v14h9V28h7V14h10v20h7V25h9v12h8V18h8v16h9V30h10V21h8v17h9V33h9v27z"></path>
+    </svg>
+    <div
+      class="row"
+      id="city"
+      role="group"
+      aria-label={`${questions} test questions as windows in ${buildings.length} buildings, one building per type of question`}
+    >
+      {drawn.map(({ roof, tip, rows }) => (
+        <div class:list={['t', roof]}>
+          <span class="tip">{tip}</span>
+          {rows.map(({ failure, windows }) => {
+            const panes = windows.map((w) => <i class:list={{ f: w.failed }} style={`--d:${w.delay}`} />);
+            return failure ? (
+              <button
+                class="fl"
+                aria-label={`Failed: ${failure.question}`}
+                aria-pressed={failure === first ? 'true' : 'false'}
+                data-question={failure.question}
+                data-reason={failure.reason}
+              >
+                {panes}
+              </button>
+            ) : (
+              <div class="fl">{panes}</div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="sea">
+    <div class="ref" aria-hidden="true">
+      <div class="row">
+        {drawn.map(({ rows }) => (
+          <div class="t">
+            {rows.map(({ windows }) => (
+              <div class="fl">
+                {windows.map((w) => (
+                  <i class:list={{ f: w.failed }} />
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="w why">
+      <p>
+        <b>This skyline is a real test.</b> I asked my security agent {questions} questions, twice each. It
+        passed
+        <button class="ev" data-ev="pass">
+          303 of 328
+        </button>
+        , and those windows are lit. <span class="co">Dark ones with a red frame failed.</span> Pick one.
+      </p>
+      <div aria-live="polite">
+        <q id="failure-question">{first.question}</q>
+        <p id="failure-reason">{first.reason}</p>
+      </div>
+      <button class="btn" id="next-failure">
+        Next failure
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../scripts/skyline';
+</script>

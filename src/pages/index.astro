@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import waterfront from '../assets/waterfront.jpg';
+import Experience from '../components/Experience.astro';
+import ScoreChart from '../components/ScoreChart.astro';
+import Shot from '../components/Shot.astro';
+import Skyline from '../components/Skyline.astro';
+import { moreProjects } from '../data/projects';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+
+<Base description="Ishaan Gosain builds LLM agents and measures whether they work. Data science at UC San Diego, graduating March 2027.">
+  <Skyline />
+  <Experience />
+  <section id="work" class="nightb">
+    <div class="w">
+      <div class="top">
+        <h2>Projects</h2>
+      </div>
+      <div class="two">
+        <div>
+          <h3>Exposure Analyst</h3>
+          <p>
+            A security team has a list of vulnerabilities and one patch window. This agent looks each one up
+            in public databases, says what to fix first, and cites every claim.
+          </p>
+          <p>
+            I planned four cooperating agents, then measured a single one first. It passed{' '}
+            <button class="ev" data-ev="test">
+              90.6%
+            </button>{' '}
+            of held-out questions, and none of its failures needed more agents. So I kept one.
+          </p>
+          <p class="go">
+            <a class="btn p" href={url('projects/exposure-analyst/')}>
+              Read the case study
+            </a>
+            {site.exposureAnalystIsPublic && (
+              <a class="btn" href="https://github.com/Igosain08/exposure-analyst">
+                Code
+              </a>
+            )}
+          </p>
+        </div>
+        <div class="ord">
+          <p>“Which should we patch first?”</p>
+          <ol>
+            <li>
+              <b>CVE‑2023‑3519</b>
+              <span>Attacked since 2023, severity 9.8</span>
+            </li>
+            <li>
+              <b>CVE‑2023‑4966</b>
+              <span>Attacked since 2023, severity 7.5</span>
+            </li>
+            <li>
+              <b>CVE‑2023‑38545</b>
+              <span>No known attacks, severity 9.8</span>
+            </li>
+          </ol>
+          <p class="sm mute">A real answer. Known attacks outrank a high score.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w two">
+      <Shot />
+      <div>
+        <h3>Observatory</h3>
+        <p>
+          Runs several coding agents on one repo at once. Each gets its own files and branch, and Observatory
+          checks that everything merges at the end.
+        </p>
+        <p>
+          On a big task, three agents finished in 14.3 minutes against 20.3 for one, but ended{' '}
+          <button class="ev" data-ev="obs">
+            4 tests short
+          </button>
+          .
+        </p>
+        <p class="go">
+          <a class="btn p" href={url('projects/observatory/')}>
+            Read the case study
+          </a>
+          <a class="btn" href="https://github.com/Igosain08/observatory">
+            Code
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lampb">
+    <div class="w two">
+      <ScoreChart />
+      <div>
+        <h3>Training a small model made it worse at math</h3>
+        <p>
+          Our team placed 7th of 105 in a UC San Diego Kaggle competition. I worked on the fine-tuning: I
+          tried different math datasets and saw no real improvement, so we stuck to prompting alone.
+        </p>
+        <p class="go">
+          <a class="btn p" href={url('projects/qwen-math/')}>
+            Read the case study
+          </a>
+          <a class="btn" href="https://github.com/Igosain08/Optimizing-Qwen3-4B-for-Maths">
+            Code
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="top">
+        <h2>More projects</h2>
+      </div>
+      <ul class="more">
+        {moreProjects.map(({ title, text, year, href }) => (
+          <li>
+            {href ? <a href={href}>{title}</a> : <b>{title}</b>}
+            <p>{text}</p>
+            <time datetime={year}>{year}</time>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="tools">
+    <div class="w">
+      <div class="top">
+        <h2>Tools I use</h2>
+      </div>
+      <dl>
+        <div>
+          <dt>Agents</dt>
+          <dd>LangGraph, LangChain, MCP, structured outputs, retrieval, LangSmith tracing</dd>
+        </div>
+        <div>
+          <dt>Models</dt>
+          <dd>PyTorch, Hugging Face, vLLM, LoRA fine-tuning, GRPO, scikit-learn, XGBoost</dd>
+        </div>
+        <div>
+          <dt>Engineering</dt>
+          <dd>Python, SQL, TypeScript, Go, FastAPI, React, Postgres, Redis</dd>
+        </div>
+        <div>
+          <dt>Shipping</dt>
+          <dd>Docker, Kubernetes, Helm, Argo CD, AWS, Prometheus, Grafana, pytest</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <Image
+      src={waterfront}
+      alt="Ishaan leaning on a waterfront railing at sunset, looking across the water at a city skyline"
+      widths={[640, 960, 1290]}
+      sizes="(max-width: 860px) 100vw, 58vw"
+    />
+    <div>
+      <h2>About</h2>
+      <p>
+        Teaching is the fastest way I know to find out what I don’t understand, so I’ve tutored machine
+        learning and mentored student projects.
+      </p>
+      <p>I played football at state level for Delhi. These days it’s mostly the gym and FIFA.</p>
+      <p>
+        I led a six-person AI team to first place at the DS3 showcase, and won Best Project and People’s
+        Choice in UC San Diego’s data visualization course.
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,95 @@
+---
+import ScoreChart from '../../components/ScoreChart.astro';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base
+  title="Training a small model made it worse at math"
+  description="Our team placed 7th of 105 in UC San Diego’s CSE 151B Kaggle competition, using a 4-billion-parameter model called Qwen3-4B."
+  solidNav
+>
+  <article class="case">
+    <header>
+      <div class="w">
+        <a class="back" href={url('#work')}>
+          All projects
+        </a>
+        <h1>Training a small model made it worse at math</h1>
+        <p>
+          Our team placed 7th of 105 in UC San Diego’s CSE 151B Kaggle competition, using a
+          4-billion-parameter model called Qwen3-4B.
+        </p>
+        <p class="go">
+          <a class="btn p" href="https://github.com/Igosain08/Optimizing-Qwen3-4B-for-Maths">
+            Code and experiment notes
+          </a>
+        </p>
+      </div>
+    </header>
+
+    <section>
+      <div class="w two">
+        <ScoreChart />
+        <div>
+          <h2>My part: fine-tuning</h2>
+          <p>
+            I trained the model on different math datasets and saw no real improvement. Our best-documented
+            attempt used the 30,000 practice problems closest to the test, and scored 51%.
+          </p>
+          <p>
+            So we dropped training and put our time into prompting the original model. That took it from 65%
+            to 72%.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="tools">
+      <div class="w">
+        <div class="lead">
+          <h2>What worked instead</h2>
+        </div>
+        <ul class="how three">
+          <li>
+            <h3>Strict answer rules</h3>
+            <p>One final answer, in one place, with exact values kept exact.</p>
+          </li>
+          <li>
+            <h3>Solve first, then choose</h3>
+            <p>
+              For multiple choice, the model worked out its own answer before seeing how it matched the
+              options.
+            </p>
+          </li>
+          <li>
+            <h3>Retry unfinished answers</h3>
+            <p>If it ran out of room before answering, it got its own notes back and another try.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <div class="w duo">
+        <div>
+          <h3>Why the starting point matters</h3>
+          <p>The untouched model scored 65%. Without that number, 51% might have looked like progress.</p>
+        </div>
+        <div>
+          <h3>The catch</h3>
+          <p>
+            The 26% for reinforcement learning was measured on the public questions, not the private ones, so
+            it isn’t a like-for-like comparison.
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="w fin">
+      <a class="btn" href={url('#work')}>
+        All projects
+      </a>
+      <a class="btn p" href="#contact">
+        Get in touch
+      </a>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,77 @@
+---
+// One recorded run (golden question g033, 2026-12-17). `order` is the row's place in the final answer.
+const rows = [
+  {
+    id: 'CVE-2023-4966',
+    product: 'Citrix NetScaler',
+    severity: 7.5,
+    odds: '99.9%',
+    attacks: 'Yes, since 2023',
+    order: 1,
+  },
+  {
+    id: 'CVE-2023-3519',
+    product: 'Citrix NetScaler',
+    severity: 9.8,
+    odds: '99.7%',
+    attacks: 'Yes, since 2023',
+    order: 0,
+  },
+  { id: 'CVE-2023-38545', product: 'curl', severity: 9.8, odds: '78.3%', attacks: null, order: 2 },
+];
+const answered = [...rows].sort((a, b) => a.order - b.order);
+const steps = ['Question', 'Lookups', 'Evidence', 'Answer'];
+---
+
+<div class="rep" id="replay" data-s="3">
+  <p class="ask">“Which should we patch first: CVE‑2023‑4966, CVE‑2023‑3519 or CVE‑2023‑38545?”</p>
+  <div class="steps">
+    <button id="play">Replay run</button>
+    {steps.map((s, i) => (
+      <button data-step={i} aria-pressed={i === 3 ? 'true' : 'false'}>
+        {s}
+      </button>
+    ))}
+  </div>
+  <p class="said" id="said" aria-live="polite">
+    Confirmed attacks come first, then severity. The top two swap places.
+  </p>
+  <div class="rows">
+    <div class="r h">
+      <span>Vulnerability</span>
+      <span>Severity</span>
+      <span>Exploit odds</span>
+      <span>Known attacks</span>
+    </div>
+    <div id="rows" class="rows">
+      {answered.map((r) => (
+        <div class="r" data-asked={rows.indexOf(r)} data-order={r.order}>
+          <span>
+            <b>{r.id.replaceAll('-', '‑')}</b>
+            <small>{r.product}</small>
+          </span>
+          <span class="v">{r.severity}</span>
+          <span class="v">{r.odds}</span>
+          <span class:list={['v', { kev: r.attacks }]}>{r.attacks ?? 'None listed'}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="ans">
+    <p>
+      Patch the first NetScaler flaw, then the second, then curl. Both NetScaler flaws have confirmed attacks
+      and known ransomware use. curl scores just as high on severity, but it isn’t on the known-attacks list.
+    </p>
+    <p class="sm mute">
+      From a recorded run on 17 December 2026. It took{' '}
+      <button class="ev" data-ev="run">
+        15.7 seconds
+      </button>{' '}
+      and $0.052, and all 8 citations matched a real record.
+    </p>
+  </div>
+</div>
+
+<script>
+  import '../scripts/replay';
+</script>
