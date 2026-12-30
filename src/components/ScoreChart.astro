@@ -1,0 +1,17 @@
+---
+const scores = [
+  { key: 'q72', value: 72, label: 'Prompting and retries' },
+  { key: 'q51', value: 51, label: 'Fine-tuned on similar problems' },
+  { key: 'q26', value: 26, label: 'Reinforcement learning, on a different test set', different: true },
+];
+---
+
+<div class="col">
+  {scores.map((s) => (
+    <div>
+      <button class="ev" data-ev={s.key}>{`${s.value}%`}</button>
+      <i class:list={{ alt: s.different }} style={`--p:${s.value}`} />
+      <span>{s.label}</span>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,100 @@
+---
+import font from '../assets/schibsted.woff2?url';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description: string;
+  /** Pages without the dusk opening need the nav bar filled in from the start. */
+  solidNav?: boolean;
+}
+const { title, description, solidNav = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, AI and ML engineer`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(url('og.png'), Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: new URL(url(), Astro.site),
+  sameAs: [site.github, site.linkedin],
+  alumniOf: 'University of California San Diego',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#17395c" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta
+      property="og:image:alt"
+      content="A dusk skyline whose lit windows are test questions an AI agent passed"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <nav aria-label="Main" class:list={{ on: solidNav }}>
+      <div class="w">
+        <a class="me" href={url()}>
+          {site.name}
+        </a>
+        <a href={url('#experience')}>Experience</a>
+        <a href={url('#work')}>Projects</a>
+        <a href={url('#about')}>About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <main id="main">
+      <slot />
+    </main>
+    <footer id="contact" class="end">
+      <div class="w">
+        <h2>Get in touch</h2>
+        {site.email ? (
+          <a class="mail" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        ) : (
+          <a class="mail" href={site.linkedin}>
+            Message me on LinkedIn
+          </a>
+        )}
+        <ul>
+          <li>
+            <a href={site.github}>GitHub</a>
+          </li>
+          {site.email && (
+            <li>
+              <a href={site.linkedin}>LinkedIn</a>
+            </li>
+          )}
+          <li>
+            <a href={url(site.resume)}>Resume</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+    <div id="evidence" popover></div>
+    <script>
+      import '../scripts/evidence';
+    </script>
+  </body>
+</html>

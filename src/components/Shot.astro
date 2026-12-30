@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import observatory from '../assets/observatory.jpg';
+
+interface Props {
+  full?: boolean;
+}
+const { full = false } = Astro.props;
+---
+
+<div class:list={['shot', { full }]}>
+  <Image
+    src={observatory}
+    alt="Observatory in a terminal: three Claude Code agents working side by side, with a dashboard of their state below"
+    widths={[700, 1050, 1400]}
+    sizes={full ? '(max-width: 1240px) 92vw, 1100px' : '(max-width: 860px) 110vw, 740px'}
+  />
+</div>

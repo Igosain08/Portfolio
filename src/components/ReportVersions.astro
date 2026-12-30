@@ -1,0 +1,65 @@
+---
+import { pages, versions } from '../data/reports';
+
+const shown = versions.length - 1;
+const styles = { heading: 'h', text: '', chart: 'b', accent: 'a', alert: 'c' };
+---
+
+<div class="ver">
+  <h4>Three versions, three different questions</h4>
+  <div class="seg" role="group" aria-label="Version of the report writer">
+    {versions.map((v, i) => (
+      <button aria-pressed={i === shown ? 'true' : 'false'}>{v.label}</button>
+    ))}
+  </div>
+  <div aria-live="polite">
+    {versions.map((v, i) => (
+      <div class="panel" hidden={i !== shown} data-parallel={String(v.parallel)} data-ms={v.playMs}>
+        <div class="reps" aria-hidden="true">
+          {v.pages.map((page) => (
+            <div class="pg">
+              {pages[page].map((b) => (
+                <i class={styles[b.kind]} style={`grid-column:${b.column};grid-row:${b.row}`} />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div class="vt">
+          <b>{v.time}</b>
+          <p>{v.text}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  /** Switch version and write its three reports at a scaled speed. */
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.seg button')];
+  const panels = [...document.querySelectorAll<HTMLElement>('.ver .panel')];
+
+  function write(panel: HTMLElement) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const parallel = panel.dataset.parallel === 'true';
+    for (const page of panel.querySelectorAll('.pg')) {
+      const step = Number(panel.dataset.ms) / page.children.length;
+      [...page.children].forEach((block, i) => {
+        block.getAnimations().forEach((a) => a.cancel());
+        block.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], {
+          duration: parallel ? step * 4 : step,
+          delay: parallel ? Math.min(i, 1) * step : i * step,
+          fill: 'backwards',
+          easing: 'linear',
+        });
+      });
+    }
+  }
+
+  buttons.forEach((button, chosen) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === chosen)));
+      panels.forEach((p, i) => (p.hidden = i !== chosen));
+      write(panels[chosen]);
+    }),
+  );
+</script>

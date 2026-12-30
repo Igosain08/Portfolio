@@ -1,0 +1,179 @@
+---
+import Replay from '../../components/Replay.astro';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { url } from '../../lib/url';
+---
+
+<Base
+  title="Exposure Analyst"
+  description="An agent that tells a security team what to patch first, with a source for every claim. I set its targets before testing, and it missed four of seven."
+  solidNav
+>
+  <article class="case">
+    <header>
+      <div class="w">
+        <a class="back" href={url('#work')}>
+          All projects
+        </a>
+        <h1>Exposure Analyst</h1>
+        <p>
+          An agent that tells a security team what to patch first, with a source for every claim. I set its
+          targets before testing, and it missed four of seven.
+        </p>
+        <p class="go">
+          {site.exposureAnalystIsPublic && (
+            <a class="btn p" href="https://github.com/Igosain08/exposure-analyst">
+              Code
+            </a>
+          )}
+        </p>
+      </div>
+    </header>
+
+    <section class="nightb">
+      <div class="w">
+        <div class="lead">
+          <h2>One real run</h2>
+          <p>
+            The agent reads from a local copy of three public sources: the US vulnerability database, a list
+            of confirmed attacks, and a daily forecast of what will be exploited next. It can only read, never
+            write.
+          </p>
+        </div>
+        <Replay />
+      </div>
+    </section>
+    <section>
+      <div class="w">
+        <div class="lead">
+          <h2>One agent or four?</h2>
+          <p>
+            My plan had a planner, a researcher, an analyst and a writer. Before building all of it, I wrote
+            down seven targets and tested a single agent on 53 questions it hadn’t seen, twice each.
+          </p>
+        </div>
+        <ul class="tg">
+          <li class="h">
+            <span>What I measured</span>
+            <span>Target</span>
+            <span>Result</span>
+            <span></span>
+          </li>
+          <li>
+            <b>Dangerous misses</b>
+            <span>None</span>
+            <span>3 of 64 reports</span>
+            <em class="n">Missed</em>
+          </li>
+          <li>
+            <b>Questions passed</b>
+            <span>At least 90%</span>
+            <span>90.6%</span>
+            <em class="y">Met</em>
+          </li>
+          <li>
+            <b>Weakest question type</b>
+            <span>At least 80%</span>
+            <span>50%, on five types</span>
+            <em class="n">Missed</em>
+          </li>
+          <li>
+            <b>Trick, attack and version questions</b>
+            <span>At least 90% each</span>
+            <span>50% on trick questions</span>
+            <em class="n">Missed</em>
+          </li>
+          <li>
+            <b>False findings</b>
+            <span>At most 5%</span>
+            <span>1.0%</span>
+            <em class="y">Met</em>
+          </li>
+          <li>
+            <b>Gap between runs</b>
+            <span>At most 5 points</span>
+            <span>3.8 points</span>
+            <em class="y">Met</em>
+          </li>
+          <li>
+            <b>Speed and cost</b>
+            <span>30 seconds, $0.10</span>
+            <span>53 seconds, $0.065</span>
+            <em class="n">Missed</em>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="tools">
+      <div class="w">
+        <div class="lead">
+          <h2>Why I kept one</h2>
+          <p>
+            It wasn’t good enough, so I sorted all 14 failed questions by cause. More agents would fix none of
+            them, and the slow reports were slow because they were long. A second agent would only add more
+            calls.
+          </p>
+        </div>
+        <ul class="cs">
+          <li>
+            <b>Contradicted itself</b>
+            <i style="--n:5">5</i>
+            <p>The text says a system is safe, but the findings list still includes the flaw.</p>
+          </li>
+          <li>
+            <b>Shared product names</b>
+            <i style="--n:4">4</i>
+            <p>It covered every product with that name when it should have asked which one.</p>
+          </li>
+          <li>
+            <b>No Linux vendor data</b>
+            <i style="--n:3">3</i>
+            <p>It couldn’t confirm whether a fix had been backported.</p>
+          </li>
+          <li>
+            <b>Wrong status or format</b>
+            <i style="--n:3">3</i>
+            <p>It refused too much, or broke the report format.</p>
+          </li>
+          <li>
+            <b>Wrong answer key</b>
+            <i style="--n:2">2</i>
+            <p>The agent was right and my label wasn’t.</p>
+          </li>
+        </ul>
+        <p class="sm mute">From all 164 questions. Three failures have two causes.</p>
+      </div>
+    </section>
+    <section>
+      <div class="w duo">
+        <div>
+          <h3>What came next</h3>
+          <p>
+            I moved the agent to a model that costs about 20 times less per token, and rewrote its
+            instructions around these failures. Then it faced 40 attacks hidden inside the data it reads. None
+            worked, though 40 is too few to promise that none ever will.
+          </p>
+        </div>
+        <div>
+          <h3>Who did what</h3>
+          <p>
+            I designed the system, the evaluation and the single-agent decision. A teammate wrote the MCP tool
+            connection and the first versions of the attack and tool-failure tests.
+          </p>
+          <p class="stack">
+            <b>Built with</b> Python, LangGraph, MCP, Postgres, Redis, Claude, GPT
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="w fin">
+      <a class="btn" href={url('#work')}>
+        All projects
+      </a>
+      <a class="btn p" href="#contact">
+        Get in touch
+      </a>
+    </div>
+  </article>
+</Base>

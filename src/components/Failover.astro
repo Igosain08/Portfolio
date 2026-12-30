@@ -1,0 +1,53 @@
+<div class="fh">
+  <h4>What happens in a practice call</h4>
+  <button class="btn" id="outage">
+    Take Claude offline
+  </button>
+</div>
+<ol class="loop">
+  <li class="nd">
+    <b>Whisper</b>
+    <span>Turns speech into text</span>
+  </li>
+  <li class="pair">
+    <div class="nd live" id="primary">
+      <b>Claude</b>
+      <span>Runs the conversation</span>
+    </div>
+    <div class="nd" id="backup">
+      <b>OpenAI</b>
+      <span>On standby</span>
+    </div>
+  </li>
+  <li class="nd">
+    <b>ElevenLabs</b>
+    <span>Speaks the reply</span>
+  </li>
+  <li class="nd">
+    <b>Rubric</b>
+    <span>Scores the finished call</span>
+  </li>
+</ol>
+<p class="sm mute" id="call-status" aria-live="polite">
+  Claude is answering.
+</p>
+
+<script>
+  const button = document.querySelector('#outage')!;
+  const primary = document.querySelector('#primary')!;
+  const backup = document.querySelector('#backup')!;
+  const status = document.querySelector('#call-status')!;
+  let offline = false;
+
+  button.addEventListener('click', () => {
+    offline = !offline;
+    primary.className = `nd ${offline ? 'dead' : 'live'}`;
+    backup.className = `nd ${offline ? 'live' : ''}`;
+    primary.querySelector('span')!.textContent = offline ? 'Not responding' : 'Runs the conversation';
+    backup.querySelector('span')!.textContent = offline ? 'Takes over the call' : 'On standby';
+    button.textContent = offline ? 'Bring Claude back' : 'Take Claude offline';
+    status.textContent = offline
+      ? 'OpenAI has taken over. The trainee keeps talking.'
+      : 'Claude is answering.';
+  });
+</script>

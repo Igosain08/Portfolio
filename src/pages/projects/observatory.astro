@@ -1,0 +1,115 @@
+---
+import Shot from '../../components/Shot.astro';
+import TimeBars from '../../components/TimeBars.astro';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base
+  title="Observatory"
+  description="Runs several Claude Code agents on one repo at the same time, and checks that their work fits together."
+  solidNav
+>
+  <article class="case">
+    <header>
+      <div class="w">
+        <a class="back" href={url('#work')}>
+          All projects
+        </a>
+        <h1>Observatory</h1>
+        <p>
+          Runs several Claude Code agents on one repo at the same time, and checks that their work fits
+          together.
+        </p>
+        <p class="go">
+          <a class="btn p" href="https://github.com/Igosain08/observatory">
+            Code
+          </a>
+          <a class="btn" href="https://igosain08.github.io/observatory/">
+            Project page
+          </a>
+        </p>
+      </div>
+    </header>
+
+    <section>
+      <div class="w">
+        <div class="lead">
+          <h2>How it works</h2>
+          <p>
+            Running agents side by side by hand goes wrong quickly. They edit the same files, lose their
+            place, and pass their own tests but break each other’s.
+          </p>
+        </div>
+        <ol class="how">
+          <li>
+            <h3>Split the goal</h3>
+            <p>Claude turns one goal into tasks. Every file belongs to exactly one task.</p>
+          </li>
+          <li>
+            <h3>Give each agent a branch</h3>
+            <p>Agents work in separate copies of the repo, all visible in one terminal window.</p>
+          </li>
+          <li>
+            <h3>Refresh tired agents</h3>
+            <p>
+              When an agent’s memory fills up, it writes a handoff note and a fresh session picks up from
+              there.
+            </p>
+          </li>
+          <li>
+            <h3>Merge and test</h3>
+            <p>All branches are merged in a throwaway copy and the full test suite runs.</p>
+          </li>
+        </ol>
+        <Shot full />
+      </div>
+    </section>
+    <section class="tools">
+      <div class="w two">
+        <div>
+          <h2>Does it help?</h2>
+          <p>
+            I gave one agent and three agents the same tasks, then graded both on hidden tests. I set the rule
+            for success before either run.
+          </p>
+          <p>
+            It helped on the small task. On the big one, three agents were six minutes faster but{' '}
+            <button class="ev" data-ev="obs">
+              4 tests short
+            </button>
+            . By my own rule, that counts as “not shown”.
+          </p>
+        </div>
+        <TimeBars />
+      </div>
+    </section>
+    <section>
+      <div class="w duo">
+        <div>
+          <h3>What it can’t do</h3>
+          <p>
+            File ownership is an instruction, not a lock, so an agent can still stray. Observatory reports it
+            when that happens. It also needs a person to check the plan, because a bad split wastes every
+            agent’s time.
+          </p>
+        </div>
+        <div>
+          <h3>How sure is this?</h3>
+          <p>
+            Not very, yet. Each result comes from one run per setup, which is enough to spot a pattern but not
+            to prove it.
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="w fin">
+      <a class="btn" href={url('#work')}>
+        All projects
+      </a>
+      <a class="btn p" href="#contact">
+        Get in touch
+      </a>
+    </div>
+  </article>
+</Base>

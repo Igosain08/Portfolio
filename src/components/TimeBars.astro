@@ -1,0 +1,22 @@
+---
+import { observatoryTimings } from '../data/projects';
+
+const longest = Math.max(...observatoryTimings.flatMap((t) => [t.one.minutes, t.three.minutes]));
+---
+
+<div class="bars">
+  {observatoryTimings.map(({ task, one, three }) => (
+    <div>
+      <p>{task}</p>
+      {[
+        { who: 'One agent', on: false, ...one },
+        { who: 'Three agents', on: true, ...three },
+      ].map((r) => (
+        <div class:list={['b', { on: r.on }]}>
+          <span>{r.who}</span>
+          <u style={`--p:${(r.minutes / longest) * 100}`}>{`${r.minutes} min, ${r.score}`}</u>
+        </div>
+      ))}
+    </div>
+  ))}
+</div>

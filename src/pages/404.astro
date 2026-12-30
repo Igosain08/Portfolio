@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Page not found" description="This page doesn’t exist." solidNav>
+  <article class="case">
+    <header>
+      <div class="w">
+        <h1>This page doesn’t exist</h1>
+        <p>The site was rebuilt, so an old link may have moved.</p>
+        <p class="go">
+          <a class="btn p" href={url()}>
+            Go to the homepage
+          </a>
+          <a class="btn" href={url('#work')}>
+            See projects
+          </a>
+        </p>
+      </div>
+    </header>
+  </article>
+</Base>
